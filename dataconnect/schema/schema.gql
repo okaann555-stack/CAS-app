@@ -1,0 +1,49 @@
+type User @table {
+  username: String!
+  passwordHash: String!
+  role: String! # Enum: 'Student', 'Faculty', 'Admin'
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  email: String
+  studentId: String
+  facultyId: String
+}
+
+type Course @table {
+  courseCode: String!
+  courseName: String!
+  credits: Int!
+  createdAt: Timestamp!
+  description: String
+}
+
+type CourseOffering @table {
+  course: Course!
+  instructor: User # This assumes the User with role 'Faculty'
+  term: String!
+  year: Int!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  daysOfWeek: String! # e.g., "MWF"
+  location: String!
+  createdAt: Timestamp!
+}
+
+type Enrollment @table(key: ["student", "courseOffering"]) {
+  student: User! # This assumes the User with role 'Student'
+  courseOffering: CourseOffering!
+  enrollmentDate: Date!
+  createdAt: Timestamp!
+  grade: String
+}
+
+type Announcement @table {
+  creator: User! # The User who created the announcement (Admin or Faculty)
+  title: String!
+  content: String!
+  publishDate: Timestamp!
+  targetAudience: String! # Enum: 'All', 'Students', 'Faculty', 'Course'
+  courseOffering: CourseOffering
+  createdAt: Timestamp!
+}

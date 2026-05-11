@@ -1,0 +1,116 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This mutation is for seeding initial data and should only be run by authenticated administrators.") {
+  user_insertMany(data: [
+    {
+      id: "b2d2f7e0-9e1e-4b7d-8c7e-0c8a5f4c6e21",
+      username: "adminUser",
+      passwordHash: "hashedPassword123",
+      role: "admin",
+      firstName: "Admin",
+      lastName: "User",
+      email: "admin@example.com",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "a1c1b7e0-8d1d-4b7d-8c7e-0c8a5f4c6e22",
+      username: "studentUser",
+      passwordHash: "hashedPassword456",
+      role: "student",
+      firstName: "Student",
+      lastName: "User",
+      email: "student@example.com",
+      studentId: "S001",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "c3d3e7e0-1f1f-4b7d-8c7e-0c8a5f4c6e23",
+      username: "instructorUser",
+      passwordHash: "hashedPassword789",
+      role: "faculty",
+      firstName: "Instructor",
+      lastName: "User",
+      email: "instructor@example.com",
+      facultyId: "F001",
+      createdAt: "2023-01-01T00:00:00Z"
+    }
+  ])
+  course_insertMany(data: [
+    {
+      id: "d4e4f7e0-2g2g-4b7d-8c7e-0c8a5f4c6e24",
+      courseCode: "CS101",
+      courseName: "Introduction to Computer Science",
+      credits: 3,
+      description: "A foundational course in computer science.",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "e5f5g7e0-3h3h-4b7d-8c7e-0c8a5f4c6e25",
+      courseCode: "MA201",
+      courseName: "Calculus I",
+      credits: 4,
+      description: "First course in differential and integral calculus.",
+      createdAt: "2023-01-01T00:00:00Z"
+    }
+  ])
+  courseOffering_insertMany(data: [
+    {
+      id: "f6g6h7e0-4i4i-4b7d-8c7e-0c8a5f4c6e26",
+      courseId: "d4e4f7e0-2g2g-4b7d-8c7e-0c8a5f4c6e24",
+      instructorId: "c3d3e7e0-1f1f-4b7d-8c7e-0c8a5f4c6e23",
+      term: "Fall",
+      year: 2023,
+      startTime: "2023-09-01T09:00:00Z",
+      endTime: "2023-09-01T10:00:00Z",
+      daysOfWeek: "MWF",
+      location: "Building A, Room 101",
+      createdAt: "2023-01-01T00:00:00Z"
+    },
+    {
+      id: "g7h7i7e0-5j5j-4b7d-8c7e-0c8a5f4c6e27",
+      courseId: "e5f5g7e0-3h3h-4b7d-8c7e-0c8a5f4c6e25",
+      instructorId: "c3d3e7e0-1f1f-4b7d-8c7e-0c8a5f4c6e23",
+      term: "Fall",
+      year: 2023,
+      startTime: "2023-09-01T11:00:00Z",
+      endTime: "2023-09-01T12:00:00Z",
+      daysOfWeek: "TTh",
+      location: "Building B, Room 202",
+      createdAt: "2023-01-01T00:00:00Z"
+    }
+  ])
+  announcement_insertMany(data: [
+    {
+      id: "h8i8j7e0-6k6k-4b7d-8c7e-0c8a5f4c6e28",
+      creatorId: "c3d3e7e0-1f1f-4b7d-8c7e-0c8a5f4c6e23",
+      title: "Welcome to CS101!",
+      content: "Welcome to the Fall 2023 semester of CS101. I'm excited to have you all here!",
+      publishDate: "2023-08-28T09:00:00Z",
+      targetAudience: "students",
+      courseOfferingId: "f6g6h7e0-4i4i-4b7d-8c7e-0c8a5f4c6e26",
+      createdAt: "2023-08-28T08:00:00Z"
+    },
+    {
+      id: "i9j9k7e0-7l7l-4b7d-8c7e-0c8a5f4c6e29",
+      creatorId: "c3d3e7e0-1f1f-4b7d-8c7e-0c8a5f4c6e23",
+      title: "Calculus I - First Assignment Due",
+      content: "The first assignment for Calculus I is due next Friday.",
+      publishDate: "2023-09-05T17:00:00Z",
+      targetAudience: "students",
+      courseOfferingId: "g7h7i7e0-5j5j-4b7d-8c7e-0c8a5f4c6e27",
+      createdAt: "2023-09-05T16:00:00Z"
+    }
+  ])
+  enrollment_insertMany(data: [
+    {
+      studentId: "a1c1b7e0-8d1d-4b7d-8c7e-0c8a5f4c6e22",
+      courseOfferingId: "f6g6h7e0-4i4i-4b7d-8c7e-0c8a5f4c6e26",
+      enrollmentDate: "2023-08-20",
+      createdAt: "2023-08-20T00:00:00Z"
+    },
+    {
+      studentId: "a1c1b7e0-8d1d-4b7d-8c7e-0c8a5f4c6e22",
+      courseOfferingId: "g7h7i7e0-5j5j-4b7d-8c7e-0c8a5f4c6e27",
+      enrollmentDate: "2023-08-20",
+      createdAt: "2023-08-20T00:00:00Z"
+    }
+  ])
+}

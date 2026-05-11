@@ -1,0 +1,38 @@
+query ListAllCourses @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  courses {
+    id
+    title
+    description
+    department
+    credits
+  }
+}
+
+query GetCourseById($courseId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  course(key: {id: $courseId}) {
+    id
+    title
+    description
+    department
+    credits
+  }
+}
+
+mutation CreateNewStudent($name: String!, $email: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  student: student_insert(data: {
+    name: $name,
+    email: $email,
+    uid_expr: "auth.uid"
+  })
+}
+
+query GetMyEnrollments @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  enrollments(where: {studentUid: {eq_expr: "auth.uid"}}) {
+    id
+    course {
+      title
+      department
+    }
+    enrollmentDate
+  }
+}
